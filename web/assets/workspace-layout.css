@@ -1,0 +1,175 @@
+/* DeepMood Studio — compact two-panel editor.
+   Override legacy stacked editor rules without changing the hero or results viewer. */
+.workspace-section--compact { padding-top: 24px; }
+.workspace-section--compact .section-heading { margin-bottom: 17px; }
+.workspace-section--compact .section-heading h2 { font-size: clamp(29px, 2.6vw, 36px); }
+.workspace-section--compact .section-heading p { font-size: 13px; }
+
+.studio-editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .90fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: 16px;
+}
+.studio-editor-grid > * { min-width: 0; }
+.studio-photo-card,
+.studio-mood-panel {
+  margin: 0;
+  border: 1px solid #e0e9df;
+  background: #fff;
+  border-radius: 15px;
+  padding: 17px;
+}
+.studio-photo-card { display: flex; flex-direction: column; }
+.studio-photo-card .card-head { margin: 0 2px 13px; }
+.studio-photo-card .card-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--body);
+  font-size: 16px;
+  font-weight: 700;
+  color: #26382c;
+}
+.studio-photo-card .card-head .icon { width: 18px; height: 18px; }
+.studio-photo-card .dropzone {
+  flex: 1;
+  min-height: 310px;
+  height: 310px;
+  background: #f5f8f3;
+  border-radius: 11px;
+}
+.studio-photo-card .dropzone.has-photo {
+  background: #eff3ef;
+}
+.studio-photo-card .image-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.studio-photo-card .replace-tag { left: 12px; right: auto; bottom: 12px; font-size: 11px; }
+.studio-photo-card .card-bottom { padding: 10px 3px 0; min-height: 27px; }
+
+.studio-mood-panel { padding: 17px; }
+.studio-mood-panel .mood-bar-title.studio-mood-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 15px;
+}
+.studio-mood-heading h3 {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #26382c;
+}
+.studio-mood-panel .custom-upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 7px;
+  min-height: 39px;
+  padding: 7px 10px;
+  color: #25533c;
+  font-size: 11px;
+  font-weight: 700;
+  background: #fff;
+  border: 1px solid #cdded0;
+  border-radius: 9px;
+}
+.studio-mood-panel .custom-upload-button:hover { background: #f0f5ef; }
+.studio-mood-panel .custom-upload-button:focus-visible { outline: 3px solid #93b99d; outline-offset: 3px; }
+.studio-mood-panel .custom-upload-button .icon { height: 15px; width: 15px; }
+.studio-mood-panel .preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.studio-mood-panel .preset-card {
+  min-width: 0;
+  padding: 6px 6px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+.studio-mood-panel .preset-thumb { height: 100px; border-radius: 6px; }
+.studio-mood-panel .preset-card > span:nth-of-type(2) { font-weight: 700; }
+.studio-mood-panel .preset-card small { font-size: 10px; }
+.studio-mood-panel .custom-preset-card[hidden] { display: none !important; }
+
+.workspace-section--compact .settings-bar {
+  grid-template-columns: minmax(0, 1.65fr) minmax(185px, .78fr) minmax(215px, .79fr);
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  margin-top: 16px;
+}
+.workspace-section--compact .settings-bar > .settings-panel {
+  min-height: 85px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 9px 13px;
+}
+.workspace-section--compact .settings-bar > .settings-panel + .settings-panel {
+  border-left: 1px solid #e4e9e2;
+  padding-left: 22px;
+}
+.workspace-section--compact .settings-bar .resolution-control label,
+.workspace-section--compact .settings-bar .settings-head {
+  margin-bottom: 8px;
+}
+.workspace-section--compact .settings-bar .select-wrap select { height: 44px; }
+.workspace-section--compact .settings-bar > .generate-button {
+  width: 100%;
+  max-width: 244px;
+  min-width: 0;
+  min-height: 54px;
+  height: 54px;
+  align-self: center;
+  justify-self: center;
+  grid-column: auto;
+  border-radius: 9px;
+  padding: 0 17px;
+  font-size: 12px;
+}
+@media (max-width: 1200px) {
+  .studio-editor-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px; }
+  .studio-photo-card .dropzone { min-height: 285px; }
+  .studio-mood-panel .preset-thumb { height: 82px; }
+  .workspace-section--compact .settings-bar {
+    grid-template-columns: minmax(0, 1.4fr) minmax(175px, .75fr) minmax(190px, .8fr);
+    gap: 9px;
+  }
+}
+@media (max-width: 980px) {
+  .studio-editor-grid { grid-template-columns: minmax(0, 1fr); }
+  .studio-photo-card .dropzone { min-height: 250px; height: 285px; }
+  .studio-mood-panel .preset-thumb { height: 104px; }
+  .workspace-section--compact .settings-bar {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, .75fr);
+    gap: 12px;
+  }
+  .workspace-section--compact .settings-bar > .generate-button {
+    grid-column: 1 / -1;
+    justify-self: end;
+    width: min(100%, 240px);
+  }
+}
+@media (max-width: 690px) {
+  .workspace-section--compact .section-heading h2 { font-size: 29px; }
+  .studio-photo-card,.studio-mood-panel { padding: 12px; }
+  .studio-photo-card .dropzone { min-height: 200px; height: 240px; }
+  .studio-mood-panel .mood-bar-title.studio-mood-heading { flex-wrap: wrap; }
+  .studio-mood-heading h3 { font-size: 16px; }
+  .studio-mood-panel .custom-upload-button { min-height: 38px; }
+  .studio-mood-panel .preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .studio-mood-panel .preset-thumb { height: 100px; }
+  .workspace-section--compact .settings-bar { grid-template-columns: minmax(0,1fr); gap: 12px; padding: 12px; }
+  .workspace-section--compact .settings-bar > .settings-panel { min-height: 70px; padding: 7px 8px; }
+  .workspace-section--compact .settings-bar > .settings-panel + .settings-panel { border-left: 0; border-top: 1px solid #e4e9e2; padding: 15px 8px 7px; }
+  .workspace-section--compact .settings-bar > .generate-button { grid-column: 1; justify-self: stretch; width: 100%; max-width: none; height: 52px; }
+}

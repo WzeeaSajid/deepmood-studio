@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f7f3" />
+  <meta name="description" content="DeepMood Studio — a thoughtful creative workspace for neural photographic mood transfer, powered by a CNN trained from scratch." />
+  <title>DeepMood Studio — Feel the difference.</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <link rel="stylesheet" href="/assets/refinement.css" />
+  <link rel="stylesheet" href="/assets/original-hero.css" />
+  <link rel="stylesheet" href="/assets/cleanup.css?v=4" />
+  <link rel="stylesheet" href="/assets/craft-polish.css?v=1" />
+  <link rel="stylesheet" href="/assets/how-it-works.css?v=3" />
+  <link rel="stylesheet" href="/assets/settings-polish.css?v=1" />
+  <link rel="stylesheet" href="/assets/workspace-layout.css?v=1" />
+  <script src="/assets/app.js?v=button-20261206" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="icon-library" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ic-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3Zm7 12 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15ZM5 14l.9 2.1L8 17l-2.1.9L5 20l-.9-2.1L2 17l2.1-.9L5 14Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="ic-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 6-6 5 5 2.5-2.5L21 18"/></symbol>
+  <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="ic-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="white"/><circle cx="16" cy="17" r="3" fill="white"/></symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  <symbol id="ic-replace" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 16-5l2 2M21 3v6h-6M21 12a9 9 0 0 1-16 5l-2-2M3 21v-6h6"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="ic-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+  <symbol id="ic-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7V5Z"/></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="ic-bars" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <a class="brand" href="#top" aria-label="DeepMood Studio home">
+      <span class="brand-mark"><span class="brand-mark-core"></span></span>
+      <span class="brand-type">deepmood<span class="brand-dot">.</span><small>CREATIVE STUDIO</small></span>
+    </a>
+    <nav class="side-nav">
+      <a href="#studio" class="nav-link is-active" aria-current="location" data-nav><svg class="icon"><use href="#ic-grid"/></svg> Create a mood <span class="nav-active-dot"></span></a>
+      <a href="#moods" class="nav-link" data-nav><svg class="icon"><use href="#ic-photo"/></svg> Mood collection</a>
+      <a href="#how-it-works" class="nav-link" data-nav><svg class="icon"><use href="#ic-sparkles"/></svg> How it works</a>
+      <a href="#model-info" class="nav-link" data-nav><svg class="icon"><use href="#ic-info"/></svg> Behind the model</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="model-indicator" id="sidebar-model-status"><span class="status-dot"></span><div><strong>Checking model</strong><small>Checking availability...</small></div></div>
+          </div>
+  </aside>
+
+  <div class="main-area" id="top">
+    <header class="topbar">
+      <div class="breadcrumb"><button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon"><use href="#ic-bars"/></svg></button><strong>Studio</strong></div>
+      <div class="topbar-right"><a class="topbar-pill" href="#model-info">CNN trained from scratch <svg class="icon"><use href="#ic-arrow"/></svg></a></div>
+    </header>
+
+    <main class="page-content" id="studio">
+      <section class="hero hero--original" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="eyebrow">MOOD TRANSFER</span>
+          <h1 id="hero-title">Same moment.<br><em>Different feeling.</em></h1>
+          <p>Borrow the colors and atmosphere of a reference photograph while keeping your original scene.</p>
+          <a class="hero-link" href="#create-workspace">Start creating <svg class="icon"><use href="#ic-arrow"/></svg></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit art-orbit-one"></div><div class="art-orbit art-orbit-two"></div>
+          <div class="hero-image hero-img-back"><img src="/assets/images/hero_side.jpg" alt="" /></div>
+          <div class="hero-image hero-img-main"><img src="/assets/images/hero_main.jpg" alt="" /></div>
+          <div class="hero-image hero-img-front"><img src="/assets/images/hero_small.jpg" alt="" /></div>
+        </div>
+      </section>
+
+      <section class="workspace-section workspace-section--compact" id="create-workspace" aria-labelledby="workspace-title">
+        <div class="section-heading">
+          <div><h2 id="workspace-title">Create a new mood<span class="heading-period">.</span></h2><p>Transform your photo with a new atmosphere.</p></div>
+        </div>
+
+        <form id="transfer-form" novalidate>
+          <div class="studio-editor-grid">
+            <section class="upload-card studio-photo-card" id="content-card" aria-labelledby="photo-panel-title">
+              <div class="card-head"><h3 id="photo-panel-title"><svg class="icon" aria-hidden="true"><use href="#ic-photo"/></svg> Your photograph</h3></div>
+              <div class="dropzone" id="content-drop" role="button" tabindex="0" aria-label="Upload your original photograph">
+                <div class="drop-empty" id="content-empty"><span class="upload-symbol"><svg class="icon"><use href="#ic-upload"/></svg></span><strong>Drop your image here</strong><span>or <u>browse your files</u></span><small>JPG, PNG or WebP · Up to 15 MB</small></div>
+                <img class="image-preview" id="content-preview" alt="Preview of original image" hidden />
+                <span class="replace-tag" id="content-replace" hidden><svg class="icon"><use href="#ic-replace"/></svg> Change photo</span>
+              </div>
+              <input type="file" id="content-input" name="content" accept="image/jpeg,image/png,image/webp" class="file-input" tabindex="-1" />
+              <div class="card-bottom"><button type="button" class="underlined-action" id="example-button">Try an example <svg class="icon"><use href="#ic-arrow"/></svg></button></div>
+            </section>
+
+            <section class="mood-bar studio-mood-panel" id="moods" tabindex="-1" role="region" aria-labelledby="moods-title">
+              <div class="mood-bar-title studio-mood-heading">
+                <h3 id="moods-title">Choose your atmosphere</h3>
+                <button type="button" class="custom-upload-button" id="reference-drop" aria-controls="reference-input"><svg class="icon" aria-hidden="true"><use href="#ic-upload"/></svg> Upload custom reference</button>
+              </div>
+              <input type="file" id="reference-input" name="reference" accept="image/jpeg,image/png,image/webp" class="file-input" tabindex="-1" />
+              <div class="preset-grid" role="group" aria-label="Mood inspiration presets">
+                <button type="button" class="preset-card selected" data-preset="amber" aria-pressed="true"><span class="preset-thumb"><img src="/assets/images/amber.jpg" alt="" loading="lazy" decoding="async" /></span><span>Warm amber</span><small>Golden · Cozy</small><svg class="selected-check icon"><use href="#ic-check"/></svg></button>
+                <button type="button" class="preset-card" data-preset="bloom" aria-pressed="false"><span class="preset-thumb"><img src="/assets/images/bloom.jpg" alt="" loading="lazy" decoding="async" /></span><span>Soft bloom</span><small>Floral · Dreamy</small><svg class="selected-check icon"><use href="#ic-check"/></svg></button>
+                <button type="button" class="preset-card" data-preset="mist" aria-pressed="false"><span class="preset-thumb"><img src="/assets/images/mist.jpg" alt="" loading="lazy" decoding="async" /></span><span>Quiet mist</span><small>Cool · Still</small><svg class="selected-check icon"><use href="#ic-check"/></svg></button>
+                <button type="button" class="preset-card" data-preset="twilight" aria-pressed="false"><span class="preset-thumb"><img src="/assets/images/twilight.jpg" alt="" loading="lazy" decoding="async" /></span><span>After hours</span><small>Dark · Blue</small><svg class="selected-check icon"><use href="#ic-check"/></svg></button>
+                <button type="button" class="preset-card" data-preset="film" aria-pressed="false"><span class="preset-thumb"><img src="/assets/images/film.jpg" alt="" loading="lazy" decoding="async" /></span><span>Sunday film</span><small>Soft · Nostalgic</small><svg class="selected-check icon"><use href="#ic-check"/></svg></button>
+                <button type="button" class="preset-card" data-preset="wild" aria-pressed="false"><span class="preset-thumb"><img src="/assets/images/wild.jpg" alt="" loading="lazy" decoding="async" /></span><span>Golden wild</span><small>Earthy · Natural</small><svg class="selected-check icon"><use href="#ic-check"/></svg></button>
+                <button type="button" class="preset-card custom-preset-card" id="custom-preset" aria-pressed="false" hidden><span class="preset-thumb"><img id="reference-preview" alt="Your uploaded reference photograph" /></span><span id="reference-tag">Custom reference</span><small>Your own photo</small><svg class="selected-check icon"><use href="#ic-check"/></svg></button>
+              </div>
+            </section>
+          </div>
+
+          <div class="settings-bar"><div class="settings-group settings-panel"><div class="settings-head"><label for="intensity">Mood intensity</label><output id="intensity-output">85%</output></div><input id="intensity" type="range" min="0" max="100" value="85" step="5" /><div class="range-legend"><span>Just a hint</span><span>Full atmosphere</span></div></div><div class="resolution-control settings-panel"><label for="size">Image quality</label><div class="select-wrap"><select id="size"><option value="384">Standard · 384px</option><option value="512" selected>Balanced · 512px</option><option value="768">High · 768px</option><option value="1024">Maximum · 1024px</option></select><svg class="icon"><use href="#ic-chevron"/></svg></div></div><button type="submit" class="generate-button" id="generate-button"><svg class="icon generate-icon"><use href="#ic-sparkles"/></svg> <span id="generate-label">Create my mood</span><svg class="icon generate-arrow"><use href="#ic-arrow"/></svg></button></div>
+        </form>
+      </section>
+
+      <section class="result-section" id="result-section" aria-labelledby="result-title" hidden>
+        <div class="section-heading"><div><h2 id="result-title">A new perspective<span class="heading-period">.</span></h2><p>Drag the divider to compare your original and its new atmosphere.</p></div><button type="button" class="text-button" id="create-again"><svg class="icon"><use href="#ic-replace"/></svg> Make another</button></div>
+        <div class="result-grid"><div class="comparison-card"><div class="compare-header"><span class="compare-live">Your result</span><span id="output-size">512 × 512 px</span></div><div class="compare-stage" id="compare-stage"><img id="after-image" alt="Result after mood transfer" /><img id="before-image" alt="Original image before mood transfer" /><div class="compare-line" id="compare-line"><span class="compare-handle">‹ ›</span></div><span class="compare-label before-label">ORIGINAL</span><span class="compare-label after-label">NEW MOOD</span><input type="range" min="0" max="100" value="50" id="compare-range" aria-label="Move to compare before and after images" /></div><div class="compare-foot"><span>BEFORE</span><span>DRAG TO DISCOVER <svg class="icon"><use href="#ic-sliders"/></svg></span><span>AFTER</span></div></div><div class="result-info"><h3>Keep the moment.<br><em>Change the mood.</em></h3><p class="result-description">Your image has been transformed using the visual statistics of your chosen reference.</p><div class="metric-card"><span class="metric-label">REFERENCE PALETTE DISTANCE</span><strong id="metric-before-after">— → —</strong><span id="metric-description">Lower means closer color statistics.</span></div><div class="result-meta"><div><span>MODEL</span><strong id="result-model">CNN · Trained from scratch</strong></div><div><span>PROCESSOR</span><strong id="result-device">CNN inference</strong></div></div><button type="button" class="download-button" id="download-button" disabled><svg class="icon"><use href="#ic-download"/></svg> Download my image <svg class="icon generate-arrow"><use href="#ic-arrow"/></svg></button><small class="honesty-note">Palette distance is an RGB-statistics proxy, not a measure of human emotion.</small></div></div>
+      </section>
+
+      <!-- Visual guide: distinct Unsplash photographs, licensed for use under https://unsplash.com/license. The last two cards are UI illustrations, not CNN outputs. -->
+      <section class="how-section how-section--visual" id="how-it-works" aria-labelledby="how-title">
+        <div class="how-visual-heading">
+          <h2 id="how-title">How it works<span class="heading-period">.</span></h2>
+          <p>Four simple steps, one new atmosphere.</p>
+        </div>
+        <ol class="how-visual-steps">
+          <li class="how-visual-step">
+            <div class="how-visual-frame how-visual-upload" aria-hidden="true">
+              <div class="how-photo-shell">
+                <img src="https://images.unsplash.com/photo-1754442998237-d5c0b73a54d5?auto=format&amp;fit=crop&amp;w=680&amp;q=75" alt="" loading="lazy" decoding="async" width="680" height="460" />
+                <span class="how-photo-label">City street.jpg</span>
+              </div>
+            </div>
+            <div class="how-step-copy"><span class="how-step-number" aria-hidden="true">01</span>
+              <h3>Upload</h3><p>Pick a photograph you want to transform.</p>
+            </div>
+          </li>
+          <li class="how-visual-step">
+            <div class="how-visual-frame how-visual-refs" aria-hidden="true">
+              <div class="how-ref-tile is-picked"><img src="https://images.unsplash.com/photo-1755139679423-3cca6f456cea?auto=format&amp;fit=crop&amp;w=320&amp;q=72" alt="" loading="lazy" decoding="async" width="320" height="210" /><span>Warm amber</span></div>
+              <div class="how-ref-tile"><img src="https://images.unsplash.com/photo-1519073213287-1dda8e41e6cf?auto=format&amp;fit=crop&amp;w=320&amp;q=72" alt="" loading="lazy" decoding="async" width="320" height="210" /><span>Soft bloom</span></div>
+              <div class="how-ref-tile"><img src="https://images.unsplash.com/photo-1594868098082-e0942c9ef460?auto=format&amp;fit=crop&amp;w=320&amp;q=72" alt="" loading="lazy" decoding="async" width="320" height="210" /><span>Quiet mist</span></div>
+              <div class="how-ref-tile"><img src="https://images.unsplash.com/photo-1668539301204-83165d4d9438?auto=format&amp;fit=crop&amp;w=320&amp;q=72" alt="" loading="lazy" decoding="async" width="320" height="210" /><span>After hours</span></div>
+            </div>
+            <div class="how-step-copy"><span class="how-step-number" aria-hidden="true">02</span>
+              <h3>Choose a reference</h3><p>Select a mood or bring your own image.</p>
+            </div>
+          </li>
+          <li class="how-visual-step">
+            <div class="how-visual-frame how-visual-strength" aria-hidden="true">
+              <div class="how-strength-heading"><span>Mood intensity</span><strong>75%</strong></div>
+              <div class="how-strength-track"><span class="how-strength-progress"></span><span class="how-strength-knob"></span></div>
+              <div class="how-strength-photo">
+                <img src="https://images.unsplash.com/photo-1666008491587-803f34885df4?auto=format&amp;fit=crop&amp;w=680&amp;q=75" alt="" loading="lazy" decoding="async" width="680" height="460" />
+                <span class="how-strength-color"></span>
+              </div>
+              <small>Illustrative color preview</small>
+            </div>
+            <div class="how-step-copy"><span class="how-step-number" aria-hidden="true">03</span>
+              <h3>Set the intensity</h3><p>Control how much of the reference to borrow.</p>
+            </div>
+          </li>
+          <li class="how-visual-step">
+            <div class="how-visual-frame how-visual-compare" aria-hidden="true">
+              <div class="how-compare-photo">
+                <img src="https://images.unsplash.com/photo-1754442998237-d5c0b73a54d5?auto=format&amp;fit=crop&amp;w=680&amp;q=75" alt="" loading="lazy" decoding="async" width="680" height="460" />
+                <div class="how-compare-treated"><img src="https://images.unsplash.com/photo-1754442998237-d5c0b73a54d5?auto=format&amp;fit=crop&amp;w=680&amp;q=75" alt="" loading="lazy" decoding="async" width="680" height="460" /></div>
+                <span class="how-compare-divider"><span></span></span>
+                <span class="how-compare-before">Before</span><span class="how-compare-after">After</span>
+              </div>
+              
+            </div>
+            <div class="how-step-copy"><span class="how-step-number" aria-hidden="true">04</span>
+              <h3>Compare and download</h3><p>See the before and after, then save your result.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="about-section" id="model-info"><div class="about-main"><span class="section-eyebrow">INSIDE THE MODEL</span><h2>Built to learn<br><em>color and light.</em></h2><p>DeepMood is a Digital Image Processing project built around a dual-branch convolutional neural network. It was trained from random initialization to approximate reference-guided palette and lighting transfer—not to diagnose or label human emotions.</p><div class="tech-chips"><span>PyTorch</span><span>Dual-branch CNN</span><span>From-scratch training</span><span>CNN inference</span></div></div><div class="about-stat"><span class="stat-top">MODEL DETAILS</span><strong>21,249</strong><span>TRAINABLE PARAMETERS</span><div class="stat-divider"></div><strong id="about-dataset-count">—</strong><span>TRAINING PHOTOGRAPHS</span><small id="model-description">From-scratch reference-guided color transfer.</small></div></section>
+    </main>
+    <footer class="footer"><div class="footer-brand"><span class="brand-mark mini-mark"><span class="brand-mark-core"></span></span> deepmood<span class="brand-dot">.</span></div><span>Digital Image Processing · Built to feel different</span></footer>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="loading-overlay" id="loading-overlay" role="status" aria-live="polite" hidden><div class="loading-inner"><div class="loading-flower">✳</div><h2>Transferring color and light...</h2><p>Applying the reference palette while preserving your scene.</p><div class="loading-bar"><span></span></div></div></div>
+</body>
+</html>
