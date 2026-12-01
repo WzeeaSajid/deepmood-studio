@@ -10,8 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/style.css" />
   <link rel="stylesheet" href="/assets/refinement.css" />
+  <link rel="stylesheet" href="/assets/original-hero.css" />
   <script src="/assets/app.js" defer></script>
 </head>
 <body>
@@ -66,23 +68,19 @@
     </header>
 
     <main class="page-content" id="studio">
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero hero--original" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <span class="eyebrow">THE PHOTO MOOD LAB <span class="eyebrow-separator">/</span> LOCAL AI STUDIO</span>
-          <h1 id="hero-title">One photograph.<br><em>A new atmosphere.</em></h1>
-          <p>Keep the scene. Borrow the color and light of another image. See the difference in the editor below.</p>
-          <a class="hero-link" href="#create-workspace">Open the editor <svg class="icon" aria-hidden="true"><use href="#ic-arrow"/></svg></a>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> THE CREATIVE PLAYGROUND</span>
+          <h1 id="hero-title">Same moment.<br><em>Different feeling.</em></h1>
+          <p>Transform the atmosphere of any photograph using the colours and character of another. Thoughtfully yours, powered by a neural network.</p>
+          <a class="hero-link" href="#create-workspace">Start creating <svg class="icon"><use href="#ic-arrow"/></svg></a>
         </div>
-        <div class="hero-art" aria-label="Two input photographs: original scene and mood reference">
-          <figure class="hero-sample">
-            <img src="/assets/images/hero_main.jpg" alt="Rocky mountain landscape, example of an original photograph" width="210" height="160" decoding="async" fetchpriority="high" />
-            <figcaption><span>01</span> ORIGINAL</figcaption>
-          </figure>
-          <span class="hero-flow" aria-hidden="true">→</span>
-          <figure class="hero-sample">
-            <img src="/assets/images/amber.jpg" alt="Warm-toned coffee photograph, example of a mood reference" width="210" height="160" decoding="async" />
-            <figcaption><span>02</span> MOOD REFERENCE</figcaption>
-          </figure>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit art-orbit-one"></div><div class="art-orbit art-orbit-two"></div>
+          <div class="hero-image hero-img-back"><img src="/assets/images/hero_side.jpg" alt="" /></div>
+          <div class="hero-image hero-img-main"><img src="/assets/images/hero_main.jpg" alt="" /></div>
+          <div class="hero-image hero-img-front"><img src="/assets/images/hero_small.jpg" alt="" /></div>
+          <div class="art-caption">CURATED MOMENTS <span>↗</span></div>
         </div>
       </section>
 
