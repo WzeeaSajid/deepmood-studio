@@ -129,3 +129,15 @@ def test_interface_has_no_misleading_location_or_hosting_claims():
     assert 'Make it yours' in page
     assert 'Browse 6 moods' in page
     assert client.get('/assets/cleanup.css').status_code == 200
+
+
+def test_status_check_runs_before_editor_initialisation():
+    home = client.get('/').text
+    assert '/assets/app.js?v=status-20261202' in home
+    assert 'id="about-dataset-count">—</strong>' in home
+    script = client.get('/assets/app.js?v=status-20261202')
+    assert script.status_code == 200
+    source = script.text
+    assert "fetch('/api/status', {cache:'no-store'})" in source
+    assert source.index('    fetchStatus();\n    start();') > source.index("document.addEventListener('DOMContentLoaded'")
+    assert "Cannot reach the model service." in source

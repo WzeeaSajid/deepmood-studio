@@ -183,7 +183,7 @@
 
   async function fetchStatus() {
     try {
-      const response = await fetch('/api/status');
+      const response = await fetch('/api/status', {cache:'no-store'});
       if (!response.ok) throw new Error('Model unavailable');
       const info = await response.json();
       const status = $('sidebar-model-status');
@@ -197,7 +197,12 @@
         : (info.ready ? 'Inference model is ready.' : 'Inference model is not available.');
       if (!info.ready) showToast('Mood transfer is unavailable while the inference model is offline.', true);
     } catch (err) {
-      $('sidebar-model-status').querySelector('strong').textContent = 'Model status unavailable';
+      const status = $('sidebar-model-status');
+      status.querySelector('strong').textContent = 'Status unavailable';
+      status.querySelector('small').textContent = 'Cannot reach the model service.';
+      status.querySelector('.status-dot').style.backgroundColor = '#c18c79';
+      $('model-description').textContent = 'Model status unavailable. Refresh to retry.';
+      $('about-dataset-count').textContent = '—';
     }
   }
 
@@ -255,7 +260,10 @@
       closeNavigation();
     }));
     syncNavigation();
-    fetchStatus();
   }
-  document.addEventListener('DOMContentLoaded', start);
+  document.addEventListener('DOMContentLoaded', () => {
+    // Model availability should update even if unrelated editor controls fail.
+    fetchStatus();
+    start();
+  });
 })();
