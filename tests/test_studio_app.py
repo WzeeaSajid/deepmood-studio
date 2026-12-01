@@ -184,3 +184,18 @@ def test_how_guide_does_not_reuse_existing_photos():
         assert old_name not in guide
     assert 'Illustrative color preview' in guide
     assert 'Illustration · not a CNN output' in guide
+
+
+def test_comparison_uses_same_city_street_photo_as_upload():
+    page = client.get('/').text
+    guide = page.split('class="how-section how-section--visual"')[1].split('class="about-section"')[0]
+    source = guide.split('class="how-visual-upload"')[1].split('</li>')[0]
+    comparison = guide.split('class="how-visual-compare"')[1].split('</li>')[0]
+    assert 'City street.jpg' in source
+    src_pattern = r'<img src="([^"]+)"'
+    import re
+    source_url = re.search(src_pattern, source).group(1)
+    compare_urls = re.findall(src_pattern, comparison)
+    assert len(compare_urls) == 2
+    assert all(url == source_url for url in compare_urls)
+    assert 'Illustration · not a CNN output' in comparison
