@@ -174,8 +174,8 @@ def test_scrollspy_and_craft_details():
 
 def test_how_guide_does_not_reuse_existing_photos():
     page = client.get('/').text
-    assert 'how-it-works.css?v=2' in page
-    assert client.get('/assets/how-it-works.css?v=2').status_code == 200
+    assert 'how-it-works.css?v=3' in page
+    assert client.get('/assets/how-it-works.css?v=3').status_code == 200
     guide = page.split('class="how-section how-section--visual"')[1].split('class="about-section"')[0]
     assert guide.count('class="how-visual-step"') == 4
     assert 'images.unsplash.com' in guide
@@ -199,3 +199,12 @@ def test_comparison_uses_same_city_street_photo_as_upload():
     assert len(compare_urls) == 2
     assert all(url == source_url for url in compare_urls)
     assert 'Illustration · not a CNN output' in comparison
+
+
+def test_comparison_sunset_tone_preserves_image_detail():
+    css = client.get('/assets/how-it-works.css?v=3').text
+    assert 'contrast(1.12) brightness(.94)' in css
+    assert 'saturate(1.35)' in css
+    assert '.how-compare-treated::after' in css
+    assert 'mix-blend-mode: soft-light' in css
+    assert 'brightness(1.15)' not in css
