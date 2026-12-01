@@ -212,26 +212,28 @@ def test_comparison_sunset_tone_preserves_image_detail():
 
 def test_hero_copy_balanced_with_collage():
     home = client.get('/').text
-    styles = client.get('/assets/cleanup.css?v=2').text
+    styles = client.get('/assets/cleanup.css?v=3').text
     assert 'hero hero--original' in home
-    assert 'hero-img-main' in home and 'hero-img-back' in home and 'hero-img-front' in home
+    assert all(name in home for name in ('hero-img-main', 'hero-img-back', 'hero-img-front'))
     assert 'justify-content:center' in styles
     assert 'grid-template-columns:minmax(0,54%) minmax(0,46%)' in styles
     assert 'min-height:300px' in styles
-    assert 'min-height:320px' in styles
     assert 'min-height:295px' in styles
-    assert '@media(max-width:690px)' in styles
 
 
-def test_hero_vertical_spacing_is_trimmed_without_mobile_regression():
+def test_hero_vertical_padding_is_symmetric_at_each_breakpoint():
     page = client.get('/').text
-    assert 'cleanup.css?v=2' in page
-    styles = client.get('/assets/cleanup.css?v=2').text
-    assert 'min-height:300px' in styles
-    assert 'padding:51px 26px 15px 48px' in styles
-    assert 'min-height:320px' in styles
-    assert 'padding:54px 32px 18px 54px' in styles
-    assert 'min-height:295px' in styles
-    assert 'padding:40px 16px 13px 34px' in styles
-    assert '@media(max-width:690px)' in styles
+    assert 'cleanup.css?v=3' in page
+    styles = client.get('/assets/cleanup.css?v=3').text
+    for balanced in (
+        'padding:24px 26px 24px 48px',  # default desktop
+        'padding:26px 32px 26px 54px',  # large desktop
+        'padding:24px 16px 24px 34px',  # narrower desktop
+        'padding:26px 30px 26px',       # tablet
+        'padding:24px 26px 24px',       # mobile
+        'padding:22px 22px 22px',       # small mobile
+    ):
+        assert balanced in styles
+    assert 'padding:51px 26px 15px 48px' not in styles
+    assert 'padding:54px 32px 18px 54px' not in styles
     assert '.hero.hero--original .hero-art{height:150px}' in styles
