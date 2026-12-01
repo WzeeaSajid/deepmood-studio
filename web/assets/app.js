@@ -159,7 +159,7 @@
       $('output-size').textContent = `${body.width} × ${body.height} px`;
       $('download-button').href = body.result;
       $('download-button').download = `deepmood-${Date.now()}.png`;
-      $('result-model').textContent = body.checkpoint === 'deepmood_color_500.pt' ? '500-photo trained CNN' : 'From-scratch demo CNN';
+      $('result-model').textContent = body.checkpoint === 'deepmood_color_500.pt' ? 'CNN trained on 400 photos' : 'From-scratch CNN';
       $('result-device').textContent = String(body.device).toUpperCase();
       const m = body.metrics || {};
       $('metric-before-after').textContent = `${Number(m.palette_distance_before).toFixed(4)}  →  ${Number(m.palette_distance_after).toFixed(4)}`;
@@ -191,10 +191,10 @@
       strong.textContent = info.ready ? 'Model ready' : 'Model not found';
       small.textContent = info.label;
       status.querySelector('.status-dot').style.backgroundColor = info.ready ? '#78a88b' : '#c18c79';
-      $('about-dataset-count').textContent = info.dataset_count || '—';
-      $('model-description').textContent = info.is_full
-        ? `${info.training_images} training photos · CNN ready for inference.`
-        : (info.ready ? 'Inference model is ready.' : 'Inference model is not available.');
+      $('about-dataset-count').textContent = info.ready ? (info.training_images ?? '—') : '—';
+      $('model-description').textContent = info.ready
+        ? 'From-scratch CNN for reference-guided color and light.'
+        : 'Inference model is not available.';
       if (!info.ready) showToast('Mood transfer is unavailable while the inference model is offline.', true);
     } catch (err) {
       const status = $('sidebar-model-status');
@@ -209,6 +209,60 @@
   function scrollToSection(section) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     section.scrollIntoView({behavior: reducedMotion ? 'auto' : 'smooth', block:'start'});
+  }
+
+  // Map visible content sections to their matching sidebar navigation links.
+  function setActiveNavigation(hash) {
+    document.querySelectorAll('[data-nav]').forEach(link => {
+      const active = link.getAttribute('href') === hash;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function initScrollSpy() {
+    const targets = [
+      {element: document.querySelector('.hero'), hash:'#studio'},
+      {element: $('create-workspace'), hash:'#studio'},
+      {element: $('moods'), hash:'#moods'},
+      {element: $('how-it-works'), hash:'#how-it-works'},
+      {element: $('model-info'), hash:'#model-info'}
+    ].filter(item => item.element);
+
+    function updateActiveSection() {
+      const triggerY = window.innerHeight * 0.28;
+      let current = '#studio';
+      for (const item of targets) {
+        if (item.element.getBoundingClientRect().top <= triggerY) current = item.hash;
+      }
+      const bottomReached = window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 4;
+      if (bottomReached && $('model-info').getBoundingClientRect().top < window.innerHeight) {
+        current = '#model-info';
+      }
+      setActiveNavigation(current);
+    }
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(updateActiveSection, {
+        rootMargin: '-18% 0px -58% 0px',
+        threshold: 0
+      });
+      targets.forEach(item => observer.observe(item.element));
+    }
+    // Keep the highlight precise during long sections and smooth anchor scrolling.
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        updateActiveSection();
+      });
+    }, {passive:true});
+    window.addEventListener('resize', updateActiveSection);
+    updateActiveSection();
   }
 
   function start() {
@@ -255,11 +309,11 @@
       syncNavigation();
     });
     document.querySelectorAll('[data-nav]').forEach(link => link.addEventListener('click', () => {
-      document.querySelectorAll('[data-nav]').forEach(other => other.classList.remove('is-active'));
-      link.classList.add('is-active');
+      setActiveNavigation(link.getAttribute('href'));
       closeNavigation();
     }));
     syncNavigation();
+    initScrollSpy();
   }
   document.addEventListener('DOMContentLoaded', () => {
     // Model availability should update even if unrelated editor controls fail.

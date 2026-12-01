@@ -15,7 +15,8 @@
   <link rel="stylesheet" href="/assets/refinement.css" />
   <link rel="stylesheet" href="/assets/original-hero.css" />
   <link rel="stylesheet" href="/assets/cleanup.css?v=1" />
-  <script src="/assets/app.js?v=status-20261202" defer></script>
+  <link rel="stylesheet" href="/assets/craft-polish.css?v=1" />
+  <script src="/assets/app.js?v=craft-20261202" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="icon-library" xmlns="http://www.w3.org/2000/svg">
@@ -43,7 +44,7 @@
       <span class="brand-type">deepmood<span class="brand-dot">.</span><small>CREATIVE STUDIO</small></span>
     </a>
     <nav class="side-nav">
-      <a href="#studio" class="nav-link is-active" data-nav><svg class="icon"><use href="#ic-grid"/></svg> Create a mood <span class="nav-active-dot"></span></a>
+      <a href="#studio" class="nav-link is-active" aria-current="location" data-nav><svg class="icon"><use href="#ic-grid"/></svg> Create a mood <span class="nav-active-dot"></span></a>
       <a href="#moods" class="nav-link" data-nav><svg class="icon"><use href="#ic-photo"/></svg> Mood collection</a>
       <a href="#how-it-works" class="nav-link" data-nav><svg class="icon"><use href="#ic-sparkles"/></svg> How it works</a>
       <a href="#model-info" class="nav-link" data-nav><svg class="icon"><use href="#ic-info"/></svg> Behind the model</a>
@@ -99,7 +100,7 @@
                 <div class="drop-empty" id="reference-empty" hidden><span class="upload-symbol"><svg class="icon"><use href="#ic-upload"/></svg></span><strong>Choose a mood image</strong><span>or <u>browse your files</u></span></div>
                 <img class="image-preview" id="reference-preview" src="/assets/images/amber.jpg" alt="Warm coffee reference mood" />
                 <span class="image-tag" id="reference-tag">Selected: Warm amber</span>
-                <span class="replace-tag" id="reference-replace"><svg class="icon"><use href="#ic-replace"/></svg> Upload your own</span>
+                <span class="replace-tag" id="reference-replace"><svg class="icon"><use href="#ic-upload"/></svg> Upload your own</span>
               </div>
               <input type="file" id="reference-input" name="reference" accept="image/jpeg,image/png,image/webp" class="file-input" tabindex="-1" />
               <div class="card-bottom"><a class="underlined-action" id="browse-moods" href="#moods">Browse 6 moods <svg class="icon"><use href="#ic-arrow"/></svg></a></div>
@@ -127,11 +128,27 @@
         <div class="result-grid"><div class="comparison-card"><div class="compare-header"><span class="compare-live">Your result</span><span id="output-size">512 × 512 px</span></div><div class="compare-stage" id="compare-stage"><img id="after-image" alt="Result after mood transfer" /><img id="before-image" alt="Original image before mood transfer" /><div class="compare-line" id="compare-line"><span class="compare-handle">‹ ›</span></div><span class="compare-label before-label">ORIGINAL</span><span class="compare-label after-label">NEW MOOD</span><input type="range" min="0" max="100" value="50" id="compare-range" aria-label="Move to compare before and after images" /></div><div class="compare-foot"><span>BEFORE</span><span>DRAG TO DISCOVER <svg class="icon"><use href="#ic-sliders"/></svg></span><span>AFTER</span></div></div><div class="result-info"><h3>Keep the moment.<br><em>Change the mood.</em></h3><p class="result-description">Your image has been transformed using the visual statistics of your chosen reference.</p><div class="metric-card"><span class="metric-label">REFERENCE PALETTE DISTANCE</span><strong id="metric-before-after">— → —</strong><span id="metric-description">Lower means closer color statistics.</span></div><div class="result-meta"><div><span>MODEL</span><strong id="result-model">CNN · Trained from scratch</strong></div><div><span>PROCESSOR</span><strong id="result-device">CNN inference</strong></div></div><a class="download-button" id="download-button" download="deepmood-creation.png" href="#"><svg class="icon"><use href="#ic-download"/></svg> Download my image <svg class="icon generate-arrow"><use href="#ic-arrow"/></svg></a><small class="honesty-note">Palette distance is an RGB-statistics proxy, not a measure of human emotion.</small></div></div>
       </section>
 
-      <section class="how-section how-section--simple" id="how-it-works" aria-labelledby="how-title">
-        <h2 id="how-title">How it works</h2>
-        <p>Upload a photo, choose a reference, then generate a new version with your trained CNN. Compare and download the result.</p>
+      <section class="how-section how-section--steps" id="how-it-works" aria-labelledby="how-title">
+        <div class="how-heading">
+          <h2 id="how-title">How it works</h2>
+          <p>From your original photograph to a new atmosphere, in three steps.</p>
+        </div>
+        <ol class="process-steps">
+          <li class="process-step">
+            <span class="process-step-number" aria-hidden="true">01</span>
+            <div><h3>Upload</h3><p>Start with the photograph you want to transform.</p></div>
+          </li>
+          <li class="process-step">
+            <span class="process-step-number" aria-hidden="true">02</span>
+            <div><h3>Choose a reference</h3><p>Pick a mood preset or upload your own inspiration.</p></div>
+          </li>
+          <li class="process-step">
+            <span class="process-step-number" aria-hidden="true">03</span>
+            <div><h3>Compare and download</h3><p>Reveal the before and after, then save your result.</p></div>
+          </li>
+        </ol>
       </section>
-      <section class="about-section" id="model-info"><div class="about-main"><span class="section-eyebrow">INSIDE THE MODEL</span><h2>Built to learn<br><em>color and light.</em></h2><p>DeepMood is a Digital Image Processing project built around a dual-branch convolutional neural network. It was trained from random initialization to approximate reference-guided palette and lighting transfer—not to diagnose or label human emotions.</p><div class="tech-chips"><span>PyTorch</span><span>Dual-branch CNN</span><span>From-scratch training</span><span>CNN inference</span></div></div><div class="about-stat"><span class="stat-top">Model details</span><strong>21,249</strong><span>TRAINABLE PARAMETERS</span><div class="stat-divider"></div><strong id="about-dataset-count">—</strong><span>PHOTOS IN THE FULL EXPERIMENT</span><small id="model-description">Checking model status...</small></div></section>
+      <section class="about-section" id="model-info"><div class="about-main"><span class="section-eyebrow">INSIDE THE MODEL</span><h2>Built to learn<br><em>color and light.</em></h2><p>DeepMood is a Digital Image Processing project built around a dual-branch convolutional neural network. It was trained from random initialization to approximate reference-guided palette and lighting transfer—not to diagnose or label human emotions.</p><div class="tech-chips"><span>PyTorch</span><span>Dual-branch CNN</span><span>From-scratch training</span><span>CNN inference</span></div></div><div class="about-stat"><span class="stat-top">MODEL DETAILS</span><strong>21,249</strong><span>TRAINABLE PARAMETERS</span><div class="stat-divider"></div><strong id="about-dataset-count">—</strong><span>TRAINING PHOTOGRAPHS</span><small id="model-description">From-scratch reference-guided color transfer.</small></div></section>
     </main>
     <footer class="footer"><div class="footer-brand"><span class="brand-mark mini-mark"><span class="brand-mark-core"></span></span> deepmood<span class="brand-dot">.</span></div><span>Digital Image Processing · Built to feel different</span></footer>
   </div>

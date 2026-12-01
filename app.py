@@ -74,12 +74,13 @@ def public_model_status() -> dict:
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError):
             pass
+    training_images = manifest.get("training_images", 400)
     return {
         "ready": True,
-        "label": "500-photo trained model",
+        "label": f"Trained on {training_images} photos",
         "checkpoint": path.name,
         "dataset_count": 500,
-        "training_images": manifest.get("training_images", 400),
+        "training_images": training_images,
         "epochs_completed": manifest.get("epochs_completed"),
         "parameters": 21249,
         "is_full": True,
