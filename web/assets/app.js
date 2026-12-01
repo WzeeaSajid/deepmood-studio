@@ -193,11 +193,11 @@
       status.querySelector('.status-dot').style.backgroundColor = info.ready ? '#78a88b' : '#c18c79';
       $('about-dataset-count').textContent = info.dataset_count || '—';
       $('model-description').textContent = info.is_full
-        ? `${info.training_images} training photos · model automatically loaded from your checkpoint.`
-        : (info.ready ? 'Sample-trained model loaded. Your 500-photo checkpoint will be used when copied to checkpoints/.' : 'Place your .pt model in the checkpoints/ folder.');
-      if (!info.ready) showToast('Your trained model is missing. Check your checkpoints folder.', true);
+        ? `${info.training_images} training photos · CNN ready for inference.`
+        : (info.ready ? 'Inference model is ready.' : 'Inference model is not available.');
+      if (!info.ready) showToast('Mood transfer is unavailable while the inference model is offline.', true);
     } catch (err) {
-      $('sidebar-model-status').querySelector('strong').textContent = 'Status unavailable';
+      $('sidebar-model-status').querySelector('strong').textContent = 'Model status unavailable';
     }
   }
 
