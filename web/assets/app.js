@@ -204,7 +204,8 @@
   function start() {
     wireDrop('content'); wireDrop('reference');
     $('example-button').addEventListener('click', tryExample);
-    $('clear-reference').addEventListener('click', () => setPreset(selectedPreset));
+    // Native anchor navigation reveals all six choices; keep custom references until a preset is chosen.
+    $('browse-moods').addEventListener('click', () => $('moods').focus({preventScroll:true}));
     document.querySelectorAll('[data-preset]').forEach(button => button.addEventListener('click', () => setPreset(button.dataset.preset)));
     $('intensity').addEventListener('input', updateIntensity);
     updateIntensity();

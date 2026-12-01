@@ -62,3 +62,16 @@ def test_studio_rejects_invalid_preset():
     response = client.post('/api/transfer', data={'preset':'not-a-real-preset'},
                            files={'content':('input.png',sample_png(),'image/png')})
     assert response.status_code == 422
+
+
+def test_browse_presets_navigates_to_real_choices():
+    home = client.get('/').text
+    assert 'id="browse-moods" href="#moods"' in home
+    assert 'id="moods" tabindex="-1" role="region" aria-labelledby="moods-title"' in home
+    assert home.count('data-preset=') == 6
+    assert 'Choose a preset to replace your current reference' in home
+    js = client.get('/assets/app.js').text
+    assert "$('browse-moods').addEventListener('click'" in js
+    assert "setPreset(selectedPreset)" not in js
+    css = client.get('/assets/style.css').text
+    assert '.mood-bar:target' in css

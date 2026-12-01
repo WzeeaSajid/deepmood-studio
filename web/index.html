@@ -109,12 +109,12 @@
                 <span class="replace-tag" id="reference-replace"><svg class="icon"><use href="#ic-replace"/></svg> Upload your own</span>
               </div>
               <input type="file" id="reference-input" name="reference" accept="image/jpeg,image/png,image/webp" class="file-input" />
-              <div class="card-bottom"><span>Borrow a little atmosphere</span><button type="button" class="underlined-action" id="clear-reference">Use a preset <svg class="icon"><use href="#ic-arrow"/></svg></button></div>
+              <div class="card-bottom"><span>Borrow a little atmosphere</span><a class="underlined-action" id="browse-moods" href="#moods">Browse 6 moods <svg class="icon"><use href="#ic-arrow"/></svg></a></div>
             </div>
           </div>
 
-          <div class="mood-bar" id="moods">
-            <div class="mood-bar-title"><div><span class="section-eyebrow">THE MOOD COLLECTION</span><h3>Or pick a feeling...</h3></div><span>Handpicked visual references</span></div>
+          <div class="mood-bar" id="moods" tabindex="-1" role="region" aria-labelledby="moods-title">
+            <div class="mood-bar-title"><div><span class="section-eyebrow">THE MOOD COLLECTION</span><h3 id="moods-title">Choose your atmosphere</h3></div><span>Choose a preset to replace your current reference</span></div>
             <div class="preset-grid" role="group" aria-label="Mood inspiration presets">
               <button type="button" class="preset-card selected" data-preset="amber" aria-pressed="true"><span class="preset-thumb"><img src="/assets/images/amber.jpg" alt="" /></span><span>Warm amber</span><small>Golden · Cozy</small><svg class="selected-check icon"><use href="#ic-check"/></svg></button>
               <button type="button" class="preset-card" data-preset="bloom" aria-pressed="false"><span class="preset-thumb"><img src="/assets/images/bloom.jpg" alt="" /></span><span>Soft bloom</span><small>Floral · Dreamy</small><svg class="selected-check icon"><use href="#ic-check"/></svg></button>
