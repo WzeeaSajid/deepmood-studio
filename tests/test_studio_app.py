@@ -145,9 +145,9 @@ def test_status_check_runs_before_editor_initialisation():
 
 def test_three_step_process_and_model_card_consistency():
     home = client.get('/').text
-    assert 'class="process-steps"' in home
-    assert home.count('class="process-step"') == 3
-    for label in ('Upload', 'Choose a reference', 'Compare and download'):
+    assert 'class="how-visual-steps"' in home
+    assert home.count('class="how-visual-step"') == 4
+    for label in ('Upload', 'Choose a reference', 'Set the intensity', 'Compare and download'):
         assert f'<h3>{label}</h3>' in home
     assert '<span class="stat-top">MODEL DETAILS</span>' in home
     assert 'TRAINING PHOTOGRAPHS' in home
@@ -170,3 +170,17 @@ def test_scrollspy_and_craft_details():
     assert "link.removeAttribute('aria-current')" in js
     assert "CNN trained on 400 photos" in js
     assert "info.training_images ?? '—'" in js
+
+
+def test_how_guide_does_not_reuse_existing_photos():
+    page = client.get('/').text
+    assert 'how-it-works.css?v=2' in page
+    assert client.get('/assets/how-it-works.css?v=2').status_code == 200
+    guide = page.split('class="how-section how-section--visual"')[1].split('class="about-section"')[0]
+    assert guide.count('class="how-visual-step"') == 4
+    assert 'images.unsplash.com' in guide
+    for old_name in ('hero_main.jpg', 'hero_side.jpg', 'hero_small.jpg',
+                     'amber.jpg', 'bloom.jpg', 'mist.jpg', 'twilight.jpg', 'film.jpg', 'wild.jpg'):
+        assert old_name not in guide
+    assert 'Illustrative color preview' in guide
+    assert 'Illustration · not a CNN output' in guide
