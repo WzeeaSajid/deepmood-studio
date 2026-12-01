@@ -36,7 +36,7 @@ def sample_png(color=(70, 120, 170)) -> bytes:
 def test_studio_home_and_status():
     home = client.get('/')
     assert home.status_code == 200
-    assert 'Same moment' in home.text
+    assert 'One photograph.' in home.text
     assert 'Mood collection' in home.text
     status = client.get('/api/status')
     assert status.status_code == 200
@@ -69,9 +69,23 @@ def test_browse_presets_navigates_to_real_choices():
     assert 'id="browse-moods" href="#moods"' in home
     assert 'id="moods" tabindex="-1" role="region" aria-labelledby="moods-title"' in home
     assert home.count('data-preset=') == 6
-    assert 'Choose a preset to replace your current reference' in home
+    assert 'Six visual references' in home
     js = client.get('/assets/app.js').text
     assert "$('browse-moods').addEventListener('click'" in js
     assert "setPreset(selectedPreset)" not in js
     css = client.get('/assets/style.css').text
     assert '.mood-bar:target' in css
+
+def test_refined_editor_and_accessibility():
+    home = client.get('/').text
+    assert 'One photograph.' in home
+    assert 'refinement.css' in home
+    assert 'aria-controls="sidebar" aria-expanded="false"' in home
+    assert 'id="browse-moods" href="#moods"' in home
+    assert 'Mood reference' in home
+    assert 'Choose a reference or a preset' in home
+    assert client.get('/assets/refinement.css').status_code == 200
+    app_js = client.get('/assets/app.js').text
+    assert 'syncNavigation()' in app_js
+    assert "event.key === 'Escape'" in app_js
+    assert 'prefers-reduced-motion: reduce' in app_js

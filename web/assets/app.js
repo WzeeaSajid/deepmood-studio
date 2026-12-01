@@ -110,7 +110,7 @@
       if (!response.ok) throw new Error('Could not load the example photo.');
       const blob = await response.blob();
       previewFile('content', new File([blob], 'deepmood-example.jpg', {type:'image/jpeg'}));
-      $('content-drop').scrollIntoView({behavior:'smooth', block:'center'});
+      scrollToSection($('content-drop'));
     } catch (err) { showToast(err.message, true); }
   }
 
@@ -170,7 +170,7 @@
       $('compare-range').value = '50';
       setCompare(50);
       $('result-section').hidden = false;
-      window.setTimeout(() => $('result-section').scrollIntoView({behavior:'smooth', block:'start'}), 100);
+      window.setTimeout(() => scrollToSection($('result-section')), 100);
       showToast('Your new atmosphere is ready. Drag to compare, then download it.');
     } catch (err) {
       showToast(err.message || 'Something went wrong. Please try again.', true);
@@ -201,6 +201,11 @@
     }
   }
 
+  function scrollToSection(section) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.scrollIntoView({behavior: reducedMotion ? 'auto' : 'smooth', block:'start'});
+  }
+
   function start() {
     wireDrop('content'); wireDrop('reference');
     $('example-button').addEventListener('click', tryExample);
@@ -211,13 +216,45 @@
     updateIntensity();
     $('compare-range').addEventListener('input', ev => setCompare(ev.target.value));
     $('transfer-form').addEventListener('submit', generate);
-    $('create-again').addEventListener('click', () => $('create-workspace').scrollIntoView({behavior:'smooth'}));
-    $('mobile-menu').addEventListener('click', () => $('sidebar').classList.toggle('is-open'));
+    $('create-again').addEventListener('click', () => scrollToSection($('create-workspace')));
+    const sidebar = $('sidebar');
+    const menuButton = $('mobile-menu');
+    const mobileQuery = window.matchMedia('(max-width: 900px)');
+    function syncNavigation() {
+      const mobile = mobileQuery.matches;
+      const isOpen = mobile && sidebar.classList.contains('is-open');
+      sidebar.inert = mobile && !isOpen;
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    }
+    function closeNavigation(restoreFocus = false) {
+      sidebar.classList.remove('is-open');
+      syncNavigation();
+      if (restoreFocus && mobileQuery.matches) menuButton.focus();
+    }
+    menuButton.addEventListener('click', () => {
+      const opening = !sidebar.classList.contains('is-open');
+      sidebar.classList.toggle('is-open', opening);
+      syncNavigation();
+      if (opening) sidebar.querySelector('.nav-link')?.focus();
+      else menuButton.focus();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && sidebar.classList.contains('is-open')) closeNavigation(true);
+    });
+    document.addEventListener('pointerdown', event => {
+      if (mobileQuery.matches && sidebar.classList.contains('is-open') && !sidebar.contains(event.target) && !menuButton.contains(event.target)) closeNavigation();
+    });
+    window.addEventListener('resize', () => {
+      if (!mobileQuery.matches) sidebar.classList.remove('is-open');
+      syncNavigation();
+    });
     document.querySelectorAll('[data-nav]').forEach(link => link.addEventListener('click', () => {
       document.querySelectorAll('[data-nav]').forEach(other => other.classList.remove('is-active'));
       link.classList.add('is-active');
-      $('sidebar').classList.remove('is-open');
+      closeNavigation();
     }));
+    syncNavigation();
     fetchStatus();
   }
   document.addEventListener('DOMContentLoaded', start);
