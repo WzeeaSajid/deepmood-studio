@@ -129,3 +129,44 @@ def test_interface_has_no_misleading_location_or_hosting_claims():
     assert 'Make it yours' in page
     assert 'Browse 6 moods' in page
     assert client.get('/assets/cleanup.css').status_code == 200
+
+
+def test_status_check_runs_before_editor_initialisation():
+    home = client.get('/').text
+    assert '/assets/app.js?v=craft-20261202' in home
+    assert 'id="about-dataset-count">—</strong>' in home
+    script = client.get('/assets/app.js?v=craft-20261202')
+    assert script.status_code == 200
+    source = script.text
+    assert "fetch('/api/status', {cache:'no-store'})" in source
+    assert source.index('    fetchStatus();\n    start();') > source.index("document.addEventListener('DOMContentLoaded'")
+    assert "Cannot reach the model service." in source
+
+
+def test_three_step_process_and_model_card_consistency():
+    home = client.get('/').text
+    assert 'class="process-steps"' in home
+    assert home.count('class="process-step"') == 3
+    for label in ('Upload', 'Choose a reference', 'Compare and download'):
+        assert f'<h3>{label}</h3>' in home
+    assert '<span class="stat-top">MODEL DETAILS</span>' in home
+    assert 'TRAINING PHOTOGRAPHS' in home
+    assert 'PHOTOS IN THE FULL EXPERIMENT' not in home
+    assert 'href="#ic-upload"/></svg> Upload your own' in home
+    assert client.get('/assets/craft-polish.css?v=1').status_code == 200
+    status = client.get('/api/status').json()
+    assert status['training_images'] == 400
+    assert status['label'] == 'Trained on 400 photos'
+
+
+def test_scrollspy_and_craft_details():
+    home = client.get('/').text
+    assert 'aria-current="location" data-nav' in home
+    assert 'app.js?v=craft-20261202' in home
+    js = client.get('/assets/app.js?v=craft-20261202').text
+    assert 'new IntersectionObserver(updateActiveSection' in js
+    for anchor in ("'#studio'", "'#moods'", "'#how-it-works'", "'#model-info'"):
+        assert anchor in js
+    assert "link.removeAttribute('aria-current')" in js
+    assert "CNN trained on 400 photos" in js
+    assert "info.training_images ?? '—'" in js
