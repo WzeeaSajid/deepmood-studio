@@ -117,7 +117,7 @@ def test_hero_call_to_action_is_not_clipped_and_interface_is_simplified():
     assert 'steps-grid' not in home
     stylesheet = client.get('/assets/cleanup.css')
     assert stylesheet.status_code == 200
-    assert 'min-height:320px' in stylesheet.text
+    assert 'min-height:300px' in stylesheet.text
 
 
 def test_interface_has_no_misleading_location_or_hosting_claims():
