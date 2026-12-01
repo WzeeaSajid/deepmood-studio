@@ -212,7 +212,7 @@ def test_comparison_sunset_tone_preserves_image_detail():
 
 def test_hero_copy_balanced_with_collage():
     home = client.get('/').text
-    styles = client.get('/assets/cleanup.css?v=3').text
+    styles = client.get('/assets/cleanup.css?v=4').text
     assert 'hero hero--original' in home
     assert all(name in home for name in ('hero-img-main', 'hero-img-back', 'hero-img-front'))
     assert 'justify-content:center' in styles
@@ -223,17 +223,30 @@ def test_hero_copy_balanced_with_collage():
 
 def test_hero_vertical_padding_is_symmetric_at_each_breakpoint():
     page = client.get('/').text
-    assert 'cleanup.css?v=3' in page
-    styles = client.get('/assets/cleanup.css?v=3').text
+    assert 'cleanup.css?v=4' in page
+    styles = client.get('/assets/cleanup.css?v=4').text
     for balanced in (
-        'padding:24px 26px 24px 48px',  # default desktop
-        'padding:26px 32px 26px 54px',  # large desktop
-        'padding:24px 16px 24px 34px',  # narrower desktop
-        'padding:26px 30px 26px',       # tablet
-        'padding:24px 26px 24px',       # mobile
+        'padding:24px 26px 24px 34px',  # default desktop
+        'padding:26px 32px 26px 36px',  # large desktop
+        'padding:24px 16px 24px 28px',  # narrower desktop
+        'padding:26px 30px 26px 26px',       # tablet
+        'padding:24px 26px 24px 22px',       # mobile
         'padding:22px 22px 22px',       # small mobile
     ):
         assert balanced in styles
     assert 'padding:51px 26px 15px 48px' not in styles
     assert 'padding:54px 32px 18px 54px' not in styles
     assert '.hero.hero--original .hero-art{height:150px}' in styles
+
+
+def test_hero_left_inset_reduced_without_changing_vertical_rhythm():
+    styles = client.get('/assets/cleanup.css?v=4').text
+    page = client.get('/').text
+    assert 'cleanup.css?v=4' in page
+    assert 'padding:24px 26px 24px 34px' in styles
+    assert 'padding:26px 32px 26px 36px' in styles
+    assert 'padding:24px 16px 24px 28px' in styles
+    assert 'padding:26px 30px 26px 26px' in styles
+    assert 'padding:24px 26px 24px 22px' in styles
+    assert 'min-height:300px' in styles
+    assert 'hero-img-main' in page and 'hero-img-front' in page

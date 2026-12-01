@@ -1,7 +1,7 @@
 /* Compact, deliberate interface; keeps the original photo collage intact. */
 /* Keep equal vertical padding above the eyebrow and below the call to action. */
 .hero.hero--original{height:auto;min-height:300px;grid-template-columns:minmax(0,54%) minmax(0,46%)}
-.hero.hero--original .hero-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:24px 26px 24px 48px}
+.hero.hero--original .hero-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:24px 26px 24px 34px}
 .hero.hero--original h1{font-size:clamp(42px,3.7vw,59px);letter-spacing:-1.65px;line-height:1.1;margin-top:12px}
 .hero.hero--original .hero-link{margin-top:20px;padding-bottom:5px;position:relative;z-index:5}
 .hero.hero--original p{max-width:460px;line-height:1.65;font-size:13px;margin-top:13px}
@@ -25,8 +25,8 @@
 .how-section--simple p{font-size:13px;color:var(--text-secondary);line-height:1.7;max-width:650px}
 /* Make interactive purpose visible rather than describing it repeatedly. */
 .hero.hero--original a.hero-link:focus-visible{outline:3px solid #245640;outline-offset:4px}
-@media(min-width:1600px){.hero.hero--original{height:auto;min-height:300px}.hero.hero--original .hero-copy{padding:26px 32px 26px 54px}.hero.hero--original h1{font-size:60px}}
-@media(min-width:901px) and (max-width:1190px){.hero.hero--original{height:auto;min-height:295px;grid-template-columns:minmax(0,53%) minmax(0,47%)}.hero.hero--original .hero-copy{padding:24px 16px 24px 34px}.hero.hero--original h1{font-size:clamp(37px,3.9vw,49px)}.hero.hero--original p{font-size:12.5px}}
-@media(min-width:691px) and (max-width:900px){.hero.hero--original{grid-template-columns:1fr;min-height:0;height:auto}.hero.hero--original .hero-copy{padding:26px 30px 26px}.hero.hero--original h1{font-size:clamp(38px,5.3vw,46px)}.hero.hero--original .hero-art{height:225px}.how-section--simple{display:block}.how-section--simple p{margin-top:12px}}
-@media(max-width:690px){.hero.hero--original{height:auto;min-height:0;grid-template-columns:1fr}.hero.hero--original .hero-copy{padding:24px 26px 24px}.hero.hero--original h1{font-size:clamp(36px,9vw,44px)}.hero.hero--original .hero-art{height:150px}.hero.hero--original p{max-width:320px;font-size:12px}.hero.hero--original .hero-link{margin-top:18px}.brand{margin-bottom:34px}.how-section--simple{display:block;padding:25px 0 29px}.how-section--simple h2{font-size:25px}.how-section--simple p{margin-top:9px;font-size:12px}}
+@media(min-width:1600px){.hero.hero--original{height:auto;min-height:300px}.hero.hero--original .hero-copy{padding:26px 32px 26px 36px}.hero.hero--original h1{font-size:60px}}
+@media(min-width:901px) and (max-width:1190px){.hero.hero--original{height:auto;min-height:295px;grid-template-columns:minmax(0,53%) minmax(0,47%)}.hero.hero--original .hero-copy{padding:24px 16px 24px 28px}.hero.hero--original h1{font-size:clamp(37px,3.9vw,49px)}.hero.hero--original p{font-size:12.5px}}
+@media(min-width:691px) and (max-width:900px){.hero.hero--original{grid-template-columns:1fr;min-height:0;height:auto}.hero.hero--original .hero-copy{padding:26px 30px 26px 26px}.hero.hero--original h1{font-size:clamp(38px,5.3vw,46px)}.hero.hero--original .hero-art{height:225px}.how-section--simple{display:block}.how-section--simple p{margin-top:12px}}
+@media(max-width:690px){.hero.hero--original{height:auto;min-height:0;grid-template-columns:1fr}.hero.hero--original .hero-copy{padding:24px 26px 24px 22px}.hero.hero--original h1{font-size:clamp(36px,9vw,44px)}.hero.hero--original .hero-art{height:150px}.hero.hero--original p{max-width:320px;font-size:12px}.hero.hero--original .hero-link{margin-top:18px}.brand{margin-bottom:34px}.how-section--simple{display:block;padding:25px 0 29px}.how-section--simple h2{font-size:25px}.how-section--simple p{margin-top:9px;font-size:12px}}
 @media(max-width:370px){.hero.hero--original .hero-copy{padding:22px 22px 22px}}
