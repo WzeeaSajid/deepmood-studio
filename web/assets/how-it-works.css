@@ -1,0 +1,91 @@
+/* DeepMood Studio / editorial four-step visual walkthrough.
+   Photos: new, distinct Unsplash photographs. Intensity + compare are illustrations. */
+.how-section.how-section--visual {
+  display:block;
+  margin:36px 0 0;
+  padding:28px 28px 30px;
+  border:1px solid #d8e3d8;
+  border-radius:19px;
+  background:#e9eee7;
+}
+.how-visual-heading {display:flex;justify-content:space-between;align-items:baseline;gap:20px;}
+.how-visual-heading h2 {font-family:'Playfair Display',Georgia,serif;font-size:clamp(26px,2.8vw,38px);letter-spacing:-.7px;line-height:1.2;font-weight:500;color:#24342b;}
+.how-visual-heading p {max-width:350px;color:#526457;font-size:12px;line-height:1.55;}
+.how-visual-steps {list-style:none;margin:23px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+.how-visual-step {min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #ccd9ca;border-radius:12px;background:#fcfcf9;}
+.how-visual-frame {height:185px;padding:12px;position:relative;overflow:hidden;background:#e1eae2;border-bottom:1px solid #d2dcd1;}
+.how-photo-shell {height:100%;position:relative;border:4px solid #f6f8f3;border-radius:8px;overflow:hidden;}
+.how-photo-shell img,.how-strength-photo img,.how-compare-photo>img,.how-compare-treated img {width:100%;height:100%;display:block;object-fit:cover;}
+.how-photo-label {position:absolute;left:8px;bottom:8px;background:#f9fcf8;border:1px solid #d7e3d6;border-radius:4px;color:#2c4939;padding:4px 7px;font-size:10px;font-weight:600;}
+.how-visual-refs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:11px;}
+.how-ref-tile {min-width:0;padding:4px;border-radius:7px;background:#f9fcf8;border:1px solid #d3dfd2;overflow:hidden;}
+.how-ref-tile img {width:100%;height:48px;object-fit:cover;border-radius:4px;display:block;}
+.how-ref-tile span {display:block;font-weight:600;font-size:9px;color:#405b49;margin:4px 1px 1px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.how-ref-tile.is-picked {border-color:#46795b;box-shadow:inset 0 0 0 1px #46795b;}
+.how-visual-strength {padding:14px 12px 10px;}
+.how-strength-heading {display:flex;justify-content:space-between;align-items:center;color:#2d4737;font-size:11px;font-weight:700;}
+.how-strength-heading strong {font-weight:700;}
+.how-strength-track {height:5px;background:#c3d3c4;position:relative;border-radius:5px;margin:14px 8px 16px 0;}
+.how-strength-progress {display:block;width:75%;height:100%;background:#376c50;border-radius:5px;}
+.how-strength-knob {position:absolute;top:50%;left:75%;height:17px;width:17px;transform:translate(-50%,-50%);border-radius:50%;background:#376c50;border:2px solid #fafff8;box-shadow:0 0 0 1px #a7c1ad;}
+.how-strength-photo {height:90px;position:relative;border-radius:6px;overflow:hidden;}
+.how-strength-color {position:absolute;inset:0;background:linear-gradient(115deg,rgba(190,110,57,.15),rgba(236,167,88,.37));mix-blend-mode:multiply;}
+.how-visual-frame small {font-size:9px;color:#536a58;display:block;margin-top:7px;line-height:1.3;}
+.how-visual-compare {padding:11px 11px 9px;}
+.how-compare-photo {height:139px;position:relative;overflow:hidden;border-radius:7px;}
+.how-compare-treated {position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 0 50%);}
+/* Cinematic sunset illustration: richer warmth, preserved shadow detail, no pale sepia wash. */
+.how-compare-treated img {
+  filter: sepia(.22) saturate(1.35) contrast(1.12) brightness(.94) hue-rotate(-8deg);
+}
+.how-compare-treated::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 76% 18%, rgba(255, 193, 103, .43), transparent 44%),
+    linear-gradient(155deg, rgba(250, 164, 84, .23) 0%, rgba(204, 104, 54, .27) 61%, rgba(106, 58, 52, .18) 100%);
+  mix-blend-mode: soft-light;
+}
+.how-compare-divider {position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;z-index:2;transform:translateX(-50%);}
+.how-compare-divider span {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:23px;height:23px;border-radius:50%;background:#fcfefb;border:1px solid #d0ded0;box-shadow:0 1px 4px #213c2b33;}
+.how-compare-before,.how-compare-after {position:absolute;bottom:6px;z-index:3;font-size:9px;font-weight:700;padding:5px 6px;color:#284936;border-radius:3px;background:#ffffffdf;}
+.how-compare-before {left:6px;}.how-compare-after {right:6px;}
+.how-step-copy {padding:15px 14px 18px;flex:1;display:grid;grid-template-columns:33px minmax(0,1fr);column-gap:9px;align-content:start;}
+.how-step-number {grid-row:1/span 2;color:#59775f;font-family:'Playfair Display',Georgia,serif;font-size:26px;line-height:1.25;}
+.how-step-copy h3 {font-size:13px;line-height:1.5;color:#243b2c;font-weight:700;}
+.how-step-copy p {grid-column:2;max-width:none;color:#4d6252;font-size:11px;line-height:1.6;margin-top:7px;}
+@media (min-width:691px) and (max-width:1140px) {
+ .how-visual-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;}
+ .how-visual-frame{height:198px;}
+ .how-ref-tile img{height:54px;}
+ .how-strength-photo{height:106px;}
+ .how-compare-photo{height:151px;}
+}
+@media (max-width:690px) {
+ .how-section.how-section--visual{padding:18px 13px 21px;margin-top:30px;border-radius:14px;}
+ .how-visual-heading{display:block;}
+ .how-visual-heading h2{font-size:29px;}
+ .how-visual-heading p{margin-top:8px;}
+ .how-visual-steps{margin-top:17px;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+ .how-visual-frame{height:148px;padding:8px;}
+ .how-visual-refs{padding:7px;gap:5px;}
+ .how-ref-tile{padding:3px;}
+ .how-ref-tile img{height:33px;}
+ .how-ref-tile span{font-size:8px;margin-top:2px;}
+ .how-strength-heading{font-size:9px;}
+ .how-strength-photo{height:69px;}
+ .how-compare-photo{height:111px;}
+ .how-step-copy{display:block;padding:10px 10px 12px;}
+ .how-step-number{display:block;font-size:22px;}
+ .how-step-copy h3{margin-top:5px;font-size:12px;}
+ .how-step-copy p{font-size:11px;margin-top:5px;}
+}
+@media (max-width:390px) {
+ .how-visual-steps{grid-template-columns:1fr;}
+ .how-visual-frame{height:180px;}
+ .how-ref-tile img{height:44px;}
+ .how-strength-photo{height:86px;}
+ .how-compare-photo{height:140px;}
+}

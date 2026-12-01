@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="/assets/original-hero.css" />
   <link rel="stylesheet" href="/assets/cleanup.css?v=1" />
   <link rel="stylesheet" href="/assets/craft-polish.css?v=1" />
+  <link rel="stylesheet" href="/assets/how-it-works.css?v=3" />
   <script src="/assets/app.js?v=craft-20261202" defer></script>
 </head>
 <body>
@@ -128,23 +129,62 @@
         <div class="result-grid"><div class="comparison-card"><div class="compare-header"><span class="compare-live">Your result</span><span id="output-size">512 × 512 px</span></div><div class="compare-stage" id="compare-stage"><img id="after-image" alt="Result after mood transfer" /><img id="before-image" alt="Original image before mood transfer" /><div class="compare-line" id="compare-line"><span class="compare-handle">‹ ›</span></div><span class="compare-label before-label">ORIGINAL</span><span class="compare-label after-label">NEW MOOD</span><input type="range" min="0" max="100" value="50" id="compare-range" aria-label="Move to compare before and after images" /></div><div class="compare-foot"><span>BEFORE</span><span>DRAG TO DISCOVER <svg class="icon"><use href="#ic-sliders"/></svg></span><span>AFTER</span></div></div><div class="result-info"><h3>Keep the moment.<br><em>Change the mood.</em></h3><p class="result-description">Your image has been transformed using the visual statistics of your chosen reference.</p><div class="metric-card"><span class="metric-label">REFERENCE PALETTE DISTANCE</span><strong id="metric-before-after">— → —</strong><span id="metric-description">Lower means closer color statistics.</span></div><div class="result-meta"><div><span>MODEL</span><strong id="result-model">CNN · Trained from scratch</strong></div><div><span>PROCESSOR</span><strong id="result-device">CNN inference</strong></div></div><a class="download-button" id="download-button" download="deepmood-creation.png" href="#"><svg class="icon"><use href="#ic-download"/></svg> Download my image <svg class="icon generate-arrow"><use href="#ic-arrow"/></svg></a><small class="honesty-note">Palette distance is an RGB-statistics proxy, not a measure of human emotion.</small></div></div>
       </section>
 
-      <section class="how-section how-section--steps" id="how-it-works" aria-labelledby="how-title">
-        <div class="how-heading">
-          <h2 id="how-title">How it works</h2>
-          <p>From your original photograph to a new atmosphere, in three steps.</p>
+      <!-- Visual guide: distinct Unsplash photographs, licensed for use under https://unsplash.com/license. The last two cards are UI illustrations, not CNN outputs. -->
+      <section class="how-section how-section--visual" id="how-it-works" aria-labelledby="how-title">
+        <div class="how-visual-heading">
+          <h2 id="how-title">How it works<span class="heading-period">.</span></h2>
+          <p>Four simple steps, one new atmosphere.</p>
         </div>
-        <ol class="process-steps">
-          <li class="process-step">
-            <span class="process-step-number" aria-hidden="true">01</span>
-            <div><h3>Upload</h3><p>Start with the photograph you want to transform.</p></div>
+        <ol class="how-visual-steps">
+          <li class="how-visual-step">
+            <div class="how-visual-frame how-visual-upload" aria-hidden="true">
+              <div class="how-photo-shell">
+                <img src="https://images.unsplash.com/photo-1754442998237-d5c0b73a54d5?auto=format&amp;fit=crop&amp;w=680&amp;q=75" alt="" loading="lazy" decoding="async" width="680" height="460" />
+                <span class="how-photo-label">City street.jpg</span>
+              </div>
+            </div>
+            <div class="how-step-copy"><span class="how-step-number" aria-hidden="true">01</span>
+              <h3>Upload</h3><p>Pick a photograph you want to transform.</p>
+            </div>
           </li>
-          <li class="process-step">
-            <span class="process-step-number" aria-hidden="true">02</span>
-            <div><h3>Choose a reference</h3><p>Pick a mood preset or upload your own inspiration.</p></div>
+          <li class="how-visual-step">
+            <div class="how-visual-frame how-visual-refs" aria-hidden="true">
+              <div class="how-ref-tile is-picked"><img src="https://images.unsplash.com/photo-1755139679423-3cca6f456cea?auto=format&amp;fit=crop&amp;w=320&amp;q=72" alt="" loading="lazy" decoding="async" width="320" height="210" /><span>Warm amber</span></div>
+              <div class="how-ref-tile"><img src="https://images.unsplash.com/photo-1519073213287-1dda8e41e6cf?auto=format&amp;fit=crop&amp;w=320&amp;q=72" alt="" loading="lazy" decoding="async" width="320" height="210" /><span>Soft bloom</span></div>
+              <div class="how-ref-tile"><img src="https://images.unsplash.com/photo-1594868098082-e0942c9ef460?auto=format&amp;fit=crop&amp;w=320&amp;q=72" alt="" loading="lazy" decoding="async" width="320" height="210" /><span>Quiet mist</span></div>
+              <div class="how-ref-tile"><img src="https://images.unsplash.com/photo-1668539301204-83165d4d9438?auto=format&amp;fit=crop&amp;w=320&amp;q=72" alt="" loading="lazy" decoding="async" width="320" height="210" /><span>After hours</span></div>
+            </div>
+            <div class="how-step-copy"><span class="how-step-number" aria-hidden="true">02</span>
+              <h3>Choose a reference</h3><p>Select a mood or bring your own image.</p>
+            </div>
           </li>
-          <li class="process-step">
-            <span class="process-step-number" aria-hidden="true">03</span>
-            <div><h3>Compare and download</h3><p>Reveal the before and after, then save your result.</p></div>
+          <li class="how-visual-step">
+            <div class="how-visual-frame how-visual-strength" aria-hidden="true">
+              <div class="how-strength-heading"><span>Mood intensity</span><strong>75%</strong></div>
+              <div class="how-strength-track"><span class="how-strength-progress"></span><span class="how-strength-knob"></span></div>
+              <div class="how-strength-photo">
+                <img src="https://images.unsplash.com/photo-1666008491587-803f34885df4?auto=format&amp;fit=crop&amp;w=680&amp;q=75" alt="" loading="lazy" decoding="async" width="680" height="460" />
+                <span class="how-strength-color"></span>
+              </div>
+              <small>Illustrative color preview</small>
+            </div>
+            <div class="how-step-copy"><span class="how-step-number" aria-hidden="true">03</span>
+              <h3>Set the intensity</h3><p>Control how much of the reference to borrow.</p>
+            </div>
+          </li>
+          <li class="how-visual-step">
+            <div class="how-visual-frame how-visual-compare" aria-hidden="true">
+              <div class="how-compare-photo">
+                <img src="https://images.unsplash.com/photo-1754442998237-d5c0b73a54d5?auto=format&amp;fit=crop&amp;w=680&amp;q=75" alt="" loading="lazy" decoding="async" width="680" height="460" />
+                <div class="how-compare-treated"><img src="https://images.unsplash.com/photo-1754442998237-d5c0b73a54d5?auto=format&amp;fit=crop&amp;w=680&amp;q=75" alt="" loading="lazy" decoding="async" width="680" height="460" /></div>
+                <span class="how-compare-divider"><span></span></span>
+                <span class="how-compare-before">Before</span><span class="how-compare-after">After</span>
+              </div>
+              <small>Illustration · not a CNN output</small>
+            </div>
+            <div class="how-step-copy"><span class="how-step-number" aria-hidden="true">04</span>
+              <h3>Compare and download</h3><p>See the before and after, then save your result.</p>
+            </div>
           </li>
         </ol>
       </section>
