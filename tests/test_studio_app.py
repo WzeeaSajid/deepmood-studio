@@ -189,8 +189,8 @@ def test_how_guide_does_not_reuse_existing_photos():
 def test_comparison_uses_same_city_street_photo_as_upload():
     page = client.get('/').text
     guide = page.split('class="how-section how-section--visual"')[1].split('class="about-section"')[0]
-    source = guide.split('class="how-visual-upload"')[1].split('</li>')[0]
-    comparison = guide.split('class="how-visual-compare"')[1].split('</li>')[0]
+    source = guide.split('class="how-visual-frame how-visual-upload"')[1].split('</li>')[0]
+    comparison = guide.split('class="how-visual-frame how-visual-compare"')[1].split('</li>')[0]
     assert 'City street.jpg' in source
     src_pattern = r'<img src="([^"]+)"'
     import re
