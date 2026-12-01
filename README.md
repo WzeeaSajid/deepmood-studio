@@ -2,7 +2,7 @@
 
 **A reference-guided photographic mood transfer studio powered by a CNN trained from scratch.**
 
-Choose a photograph, select a visual mood or upload a reference image, and generate a color-and-lighting transformation. DeepMood runs locally, with a responsive custom frontend, a FastAPI backend, and a PyTorch model trained without pretrained neural weights.
+Choose a photograph, select a visual mood or upload a reference image, and generate a color-and-lighting transformation. DeepMood combines a responsive creative frontend, a FastAPI inference backend, and a PyTorch model trained without pretrained neural weights.
 
 ![DeepMood Studio workspace](docs/images/studio.png)
 
@@ -12,7 +12,6 @@ Choose a photograph, select a visual mood or upload a reference image, and gener
 - **Training:** 400 real RGB photographs, 50 validation, 50 held-out test images from a balanced 500-image Imagenette sample
 - **Features:** six reference presets, custom photo upload, intensity/resolution controls, live before/after reveal, PNG export
 - **Stack:** PyTorch, Python, FastAPI, vanilla JavaScript, HTML/CSS, Pillow, NumPy
-- **Privacy:** photos are processed by the locally running API; no paid or hosted inference service
 
 ![Interactive results screen](docs/images/results.png)
 
@@ -20,7 +19,7 @@ Choose a photograph, select a visual mood or upload a reference image, and gener
 
 ## Run the studio with an existing checkpoint
 
-If you have already trained DeepMood locally, copy your **own** `deepmood_color_500.pt` into `checkpoints/` in this repository. The trained weights are deliberately excluded from Git, so you keep full control of your generated model and datasets.
+If you have already trained DeepMood, copy your **own** `deepmood_color_500.pt` into `checkpoints/` in this repository. The trained weights are deliberately excluded from Git, so you keep full control of your generated model and datasets.
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -65,7 +64,7 @@ A completed Windows run of the **500-image experiment** reported the following o
 | Mean absolute error to pseudo-target | 0.03053 |
 | No-change baseline MAE | 0.14299 |
 
-The numbers come from a completed local training/evaluation log; this repository intentionally does **not** publish the user's `.pt` file, raw dataset, or machine-specific paths. See [Training Results](docs/TRAINING_RESULTS.md) for interpretation and limitations.
+The numbers come from a completed training/evaluation log; this repository intentionally does **not** publish the user's `.pt` file, raw dataset, or machine-specific paths. See [Training Results](docs/TRAINING_RESULTS.md) for interpretation and limitations.
 
 **Scientific scope:** “mood” here means the reference image's global **color palette and lighting characteristics**, not psychological emotion recognition. Training targets are generated with a deterministic RGB-statistics transform, so improved scores establish imitation of that objective—not validated human perception of mood or artistic quality.
 
@@ -73,9 +72,9 @@ The numbers come from a completed local training/evaluation log; this repository
 
 1. The **reference branch** encodes appearance and per-channel RGB statistics.
 2. A **conditioning network** predicts learned affine color adjustments.
-3. A **residual CNN** refines local visual appearance while discouraging structure changes.
+3. A **residual CNN** refines fine-scale visual appearance while discouraging structure changes.
 4. Training uses reference-guided pseudo-targets and edge/structure-aware losses.
-5. The studio loads your checkpoint and runs inference locally.
+5. The studio uses the trained checkpoint to generate the output.
 
 Read [Architecture & Training](docs/ARCHITECTURE.md) and [Dataset & Evaluation](docs/DATASET.md) for details.
 
@@ -92,7 +91,7 @@ The automated tests cover model shapes, gradients, identity at initialization, d
 ```text
 deepmood/                 CNN, training datasets, losses, inference
 web/                      Custom responsive frontend and mood references
-app.py                    Local FastAPI server
+app.py                    FastAPI server
 train.py                  CNN training and checkpoint saving
 prepare_imagenette.py     Balanced dataset builder and split manifest
 run_full_pipeline.py      Dataset → training → evaluation → images → tests

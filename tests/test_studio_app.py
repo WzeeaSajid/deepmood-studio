@@ -36,7 +36,7 @@ def sample_png(color=(70, 120, 170)) -> bytes:
 def test_studio_home_and_status():
     home = client.get('/')
     assert home.status_code == 200
-    assert 'Same moment' in home.text
+    assert 'Same moment.' in home.text
     assert 'Mood collection' in home.text
     status = client.get('/api/status')
     assert status.status_code == 200
@@ -62,3 +62,70 @@ def test_studio_rejects_invalid_preset():
     response = client.post('/api/transfer', data={'preset':'not-a-real-preset'},
                            files={'content':('input.png',sample_png(),'image/png')})
     assert response.status_code == 422
+
+
+def test_browse_presets_navigates_to_real_choices():
+    home = client.get('/').text
+    assert 'id="browse-moods" href="#moods"' in home
+    assert 'id="moods" tabindex="-1" role="region" aria-labelledby="moods-title"' in home
+    assert home.count('data-preset=') == 6
+    assert 'Choose your atmosphere' in home
+    js = client.get('/assets/app.js').text
+    assert "$('browse-moods').addEventListener('click'" in js
+    assert "setPreset(selectedPreset)" not in js
+    css = client.get('/assets/style.css').text
+    assert '.mood-bar:target' in css
+
+def test_refined_editor_and_accessibility():
+    home = client.get('/').text
+    assert 'Same moment.' in home
+    assert 'refinement.css' in home
+    assert 'aria-controls="sidebar" aria-expanded="false"' in home
+    assert 'id="browse-moods" href="#moods"' in home
+    assert 'Mood reference' in home
+    assert 'Browse 6 moods' in home
+    assert client.get('/assets/refinement.css').status_code == 200
+    app_js = client.get('/assets/app.js').text
+    assert 'syncNavigation()' in app_js
+    assert "event.key === 'Escape'" in app_js
+    assert 'prefers-reduced-motion: reduce' in app_js
+
+
+def test_original_collage_remains_with_preset_fixes():
+    home = client.get("/").text
+    assert "Same moment." in home and "Different feeling." in home
+    assert "hero--original" in home
+    for name in ("hero_side.jpg", "hero_main.jpg", "hero_small.jpg"):
+        assert name in home
+    assert "hero-sample" not in home
+    assert "original-hero.css" in home
+    assert client.get("/assets/original-hero.css").status_code == 200
+    assert 'id="browse-moods" href="#moods"' in home
+
+
+def test_hero_call_to_action_is_not_clipped_and_interface_is_simplified():
+    home = client.get('/').text
+    assert 'Same moment.' in home and 'Different feeling.' in home
+    for photo in ('hero_main.jpg','hero_side.jpg','hero_small.jpg'):
+        assert photo in home
+    assert 'cleanup.css' in home
+    assert 'Start creating' in home
+    assert 'A LITTLE INSPIRATION' not in home
+    assert 'THE CREATIVE PLAYGROUND' not in home
+    assert '2 INPUTS → 1 NEW IMAGE' not in home
+    assert 'How it works' in home
+    assert 'steps-grid' not in home
+    stylesheet = client.get('/assets/cleanup.css')
+    assert stylesheet.status_code == 200
+    assert 'min-height:392px' in stylesheet.text
+
+
+def test_interface_has_no_misleading_location_or_hosting_claims():
+    page = client.get('/').text
+    for phrase in ('Your images stay on your computer', 'Processed on your device',
+                   'Working locally on your own computer', 'Local inference',
+                   'Photos are processed by the connected DeepMood server', 'LOCAL FIRST'):
+        assert phrase not in page
+    assert 'Make it yours' in page
+    assert 'Browse 6 moods' in page
+    assert client.get('/assets/cleanup.css').status_code == 200
