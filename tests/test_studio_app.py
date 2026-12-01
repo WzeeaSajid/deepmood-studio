@@ -117,7 +117,7 @@ def test_hero_call_to_action_is_not_clipped_and_interface_is_simplified():
     assert 'steps-grid' not in home
     stylesheet = client.get('/assets/cleanup.css')
     assert stylesheet.status_code == 200
-    assert 'min-height:392px' in stylesheet.text
+    assert 'min-height:360px' in stylesheet.text
 
 
 def test_interface_has_no_misleading_location_or_hosting_claims():
@@ -208,3 +208,16 @@ def test_comparison_sunset_tone_preserves_image_detail():
     assert '.how-compare-treated::after' in css
     assert 'mix-blend-mode: soft-light' in css
     assert 'brightness(1.15)' not in css
+
+
+def test_hero_copy_balanced_with_collage():
+    home = client.get('/').text
+    styles = client.get('/assets/cleanup.css?v=1').text
+    assert 'hero hero--original' in home
+    assert 'hero-img-main' in home and 'hero-img-back' in home and 'hero-img-front' in home
+    assert 'justify-content:center' in styles
+    assert 'grid-template-columns:minmax(0,54%) minmax(0,46%)' in styles
+    assert 'min-height:340px' in styles
+    assert 'min-height:360px' in styles
+    assert 'min-height:325px' in styles
+    assert '@media(max-width:690px)' in styles
