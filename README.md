@@ -4,7 +4,7 @@
 
 Choose a photograph, select a visual mood or upload a reference image, and generate a color-and-lighting transformation. DeepMood combines a responsive creative frontend, a FastAPI inference backend, and a PyTorch model trained without pretrained neural weights.
 
-![DeepMood Studio workspace](docs/images/studio.png)
+![DeepMood Studio workspace with the example photograph and Warm amber preset selected](docs/images/studio.png)
 
 ## At a glance
 
@@ -13,13 +13,9 @@ Choose a photograph, select a visual mood or upload a reference image, and gener
 - **Features:** six reference presets, custom photo upload, intensity/resolution controls, live before/after reveal, PNG export
 - **Stack:** PyTorch, Python, FastAPI, vanilla JavaScript, HTML/CSS, Pillow, NumPy
 
-![Interactive results screen](docs/images/results.png)
-
-> The screenshots illustrate the redesigned studio. Visual examples are not presented as measurements of the 500-photo test run.
+![Original photograph and generated Warm amber result in the comparison slider](docs/images/results.png)
 
 ## Run the studio with an existing checkpoint
-
-The project ZIP includes the trained checkpoint. For a source checkout without weights, copy your **own** `deepmood_color_500.pt` into `checkpoints/` in this repository. The trained weights are deliberately excluded from Git, so you keep full control of your generated model and datasets.
 
 ```powershell
 python -m pip install -r requirements.txt
